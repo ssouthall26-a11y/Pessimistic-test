@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maine Grouse Field Guide</title>
+  <meta name="description" content="A clean, interactive guide to ruffed grouse habitat, seasons, strategy, dog work, safety, and a simple flush simulator for Maine ruffed grouse." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:#0b0c10;
+      --card:#0f1117;
+      --muted:#8a93a7;
+      --text:#e6e9f2;
+      --accent:#7c9cff;
+      --accent-2:#a3ffd6;
+      --maxw:1100px;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --radius:16px;
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg:#f6f8ff;
+        --card:#ffffff;
+        --muted:#5a6175;
+        --text:#182033;
+        --accent:#3459ff;
+        --accent-2:#00c48c;
+        --shadow:0 10px 30px rgba(20,26,60,.08);
+      }
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 80% -10%,rgba(124,156,255,.12),transparent 60%),
+        radial-gradient(900px 500px at 0% 20%,rgba(163,255,214,.10),transparent 60%),
+        var(--bg);
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{width:min(100%,var(--maxw));margin:0 auto;padding:0 20px}
+
+    /* Header / nav */
+    header{
+      position:sticky;
+      top:0;
+      z-index:10;
+      backdrop-filter:saturate(180%) blur(8px);
+      background:rgba(11,12,16,0.88);
+      border-bottom:1px solid rgba(230,233,242,0.06);
+    }
+    @media (prefers-color-scheme: light){
+      header{
+        background:rgba(246,248,255,0.92);
+        border-bottom:1px solid rgba(24,32,51,0.06);
+      }
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:12px 0;
+      gap:16px;
+    }
+    .brand{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      font-weight:700;
+      letter-spacing:0.02em;
+      font-size:0.98rem;
+    }
+    .brand-logo{
+      width:28px;
+      height:28px;
+      border-radius:8px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .brand-logo::before{
+      content:"";
+      position:absolute;
+      inset:6px;
+      border-radius:6px;
+      border:2px solid rgba(11,12,16,0.7);
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,0.14);
+    }
+    .links{
+      display:flex;
+      gap:10px;
+      font-size:0.9rem;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .links a{
+      padding:6px 10px;
+      border-radius:999px;
+      opacity:.86;
+      border:1px solid transparent;
+      transition:background .18s ease, opacity .18s ease, border-color .18s ease;
+    }
+    .links a:hover{
+      background:rgba(230,233,242,0.08);
+      border-color:rgba(230,233,242,0.18);
+      opacity:1;
+    }
+
+    main{padding:26px 0 40px}
+
+    /* Hero */
+    .hero{
+      display:grid;
+      grid-template-columns:minmax(0,1.6fr) minmax(0,1.2fr);
+      gap:26px;
+      align-items:center;
+      padding:16px 0 30px;
+    }
+    .hero-title{
+      font-size:clamp(1.9rem,3vw,2.3rem);
+      font-weight:700;
+      letter-spacing:0.02em;
+      margin-bottom:10px;
+    }
+    .hero-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      font-size:0.75rem;
+      padding:4px 8px;
+      border-radius:999px;
+      background:rgba(124,156,255,0.14);
+      border:1px solid rgba(124,156,255,0.4);
+      color:#dbe3ff;
+      margin-bottom:6px;
+    }
+    .hero-badge span.dot{
+      width:7px;height:7px;border-radius:999px;
+      background:var(--accent-2);
+      box-shadow:0 0 0 4px rgba(0,196,140,0.25);
+    }
+    .hero-sub{
+      color:var(--muted);
+      font-size:0.95rem;
+      max-width:32rem;
+      margin-bottom:14px;
+    }
+    .hero-meta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      font-size:0.8rem;
+      color:var(--muted);
+    }
+    .pill{
+      border-radius:999px;
+      padding:4px 9px;
+      border:1px solid rgba(230,233,242,0.12);
+      background:rgba(11,12,16,0.55);
+    }
+    @media (prefers-color-scheme: light){
+      .pill{background:rgba(255,255,255,0.9);}
+      .hero-badge{color:var(--accent);}
+    }
+
+    .hero-card{
+      background:radial-gradient(circle at 0 0,rgba(163,255,214,0.12),transparent 60%),
+                 radial-gradient(circle at 100% 100%,rgba(124,156,255,0.12),transparent 55%),
+                 var(--card);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:16px 16px 14px;
+      border:1px solid rgba(230,233,242,0.06);
+      display:grid;
+      grid-template-rows:auto auto;
+      gap:10px;
+    }
+    .hero-map{
+      position:relative;
+      border-radius:12px;
+      overflow:hidden;
+      border:1px solid rgba(230,233,242,0.12);
+      padding:12px;
+      display:grid;
+      grid-template-columns:1.2fr 1fr;
+      gap:10px;
+      font-size:0.8rem;
+    }
+    .map-box{
+      border-radius:10px;
+      border:1px dashed rgba(230,233,242,0.22);
+      padding:10px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      background:linear-gradient(145deg,rgba(15,17,23,0.95),rgba(15,17,23,0.7));
+    }
+    .map-pill-row{display:flex;flex-wrap:wrap;gap:6px;font-size:0.72rem}
+    .map-pill{
+      padding:3px 7px;
+      border-radius:999px;
+      border:1px solid rgba(230,233,242,0.18);
+      background:rgba(11,12,16,0.7);
+    }
+    .map-label{font-size:0.75rem;color:var(--muted)}
+    .stat-row{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:6px;
+    }
+    .stat{
+      font-size:0.75rem;
+      color:var(--muted);
+    }
+    .stat strong{color:var(--text);font-size:0.9rem}
+    .hero-footnote{
+      font-size:0.72rem;
+      color:var(--muted);
+    }
+
+    /* Sections & cards */
+    section{
+      margin-bottom:26px;
+    }
+    section h2{
+      font-size:1.15rem;
+      margin-bottom:4px;
+      letter-spacing:0.04em;
+      text-transform:uppercase;
+      color:var(--muted);
+    }
+    section p.lead{
+      font-size:0.9rem;
+      color:var(--muted);
+      max-width:38rem;
+      margin-bottom:14px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:14px;
+    }
+    @media (max-width:900px){
+      .hero{grid-template-columns:minmax(0,1fr);padding-top:14px;}
+      .grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    }
+    @media (max-width:640px){
+      .grid{grid-template-columns:minmax(0,1fr);}
+    }
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:12px 12px 11px;
+      border:1px solid rgba(230,233,242,0.06);
+      box-shadow:var(--shadow);
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    .card-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:6px;
+      margin-bottom:2px;
+    }
+    .card-title{
+      font-size:0.95rem;
+      font-weight:600;
+    }
+    .chip{
+      font-size:0.7rem;
+      padding:3px 7px;
+      border-radius:999px;
+      border:1px solid rgba(230,233,242,0.18);
+      color:var(--muted);
+    }
+    .card img{
+      width:100%;
+      height:120px;
+      object-fit:cover;
+      border-radius:10px;
+      border:1px solid rgba(230,233,242,0.12);
+    }
+    .card-body{
+      font-size:0.8rem;
+      color:var(--muted);
+    }
+    .card-body strong{color:var(--text);}
+
+    .tag-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+      margin-top:4px;
+    }
+    .tag{
+      font-size:0.7rem;
+      padding:2px 7px;
+      border-radius:999px;
+      border:1px solid rgba(230,233,242,0.14);
+      color:var(--muted);
+    }
+
+    /* Lists */
+    .split{
+      display:grid;
+      grid-template-columns:1.4fr 1.1fr;
+      gap:14px;
+    }
+    @media (max-width:900px){.split{grid-template-columns:1fr}}
+    ul.clean{
+      list-style:none;
+      padding-left:0;
+      font-size:0.85rem;
+      color:var(--muted);
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    ul.clean li::before{
+      content:"•";
+      margin-right:6px;
+      color:var(--accent-2);
+    }
+    .note{
+      font-size:0.78rem;
+      color:var(--muted);
+      margin-top:6px;
+    }
+
+    /* Simulator */
+    .sim-layout{
+      display:grid;
+      grid-template-columns:1.4fr 1.2fr;
+      gap:16px;
+    }
+    @media (max-width:900px){.sim-layout{grid-template-columns:1fr}}
+    .sim-panel{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:13px 13px 11px;
+      border:1px solid rgba(230,233,242,0.08);
+      box-shadow:var(--shadow);
+    }
+    .sim-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:10px;
+      margin-top:6px;
+    }
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap:3px;
+      font-size:0.8rem;
+    }
+    .field label{
+      font-weight:500;
+    }
+    .field small{
+      font-size:0.7rem;
+      color:var(--muted);
+    }
+    select,input[type="number"],input[type="range"]{
+      border-radius:9px;
+      border:1px solid rgba(230,233,242,0.2);
+      background:rgba(11,12,16,0.5);
+      color:var(--text);
+      padding:5px 8px;
+      font-size:0.8rem;
+      outline:none;
+    }
+    select:focus,input[type="number"]:focus,input[type="range"]:focus{
+      border-color:var(--accent-2);
+      box-shadow:0 0 0 1px rgba(0,196,140,0.4);
+    }
+    input[type="range"]{
+      padding:0;
+    }
+    .range-row{
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    button.sim-btn{
+      margin-top:10px;
+      border:none;
+      padding:7px 12px;
+      border-radius:999px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      color:#0b0c10;
+      font-size:0.85rem;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:var(--shadow);
+    }
+    button.sim-btn:hover{
+      filter:brightness(1.05);
+      transform:translateY(-0.5px);
+    }
+
+    .sim-output{
+      margin-top:6px;
+      font-size:0.85rem;
+      color:var(--muted);
+    }
+    .sim-output strong{color:var(--text);}
+
+    .flush-bar{
+      margin-top:8px;
+      height:10px;
+      border-radius:999px;
+      background:rgba(230,233,242,0.07);
+      overflow:hidden;
+      position:relative;
+    }
+    .flush-fill{
+      position:absolute;
+      inset:0;
+      width:0%;
+      border-radius:inherit;
+      background:linear-gradient(90deg,var(--accent-2),var(--accent));
+      transition:width .35s ease-out;
+    }
+
+    footer{
+      margin-top:22px;
+      padding-top:10px;
+      border-top:1px solid rgba(230,233,242,0.08);
+      font-size:0.75rem;
+      color:var(--muted);
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-logo"></div>
+        <span>Maine Grouse Field Guide</span>
+      </div>
+      <nav class="links">
+        <a href="#overview">Overview</a>
+        <a href="#habitat">Habitat</a>
+        <a href="#strategy">Strategy</a>
+        <a href="#dogs">Dogs</a>
+        <a href="#safety">Safety</a>
+        <a href="#simulator">Flush Sim</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <!-- Hero -->
+      <section id="overview" class="hero">
+        <div>
+          <div class="hero-badge">
+            <span class="dot"></span>
+            <span>Practical field notes for real cover</span>
+          </div>
+          <h1 class="hero-title">Ruffed grouse, Maine cover: what actually matters.</h1>
+          <p class="hero-sub">
+            A small, opinionated guide to reading the woods, picking habitat, working dogs, and staying safe in tight timber &mdash; with a simple flush-rate simulator to help you think about odds.
+          </p>
+          <div class="hero-meta">
+            <div class="pill">Focus: Northern New England mixed woods</div>
+            <div class="pill">Audience: new &amp; intermediate hunters</div>
+            <div class="pill">Dog or no dog friendly</div>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <div class="hero-map">
+            <div class="map-box">
+              <div class="map-label">Typical high-odds pocket</div>
+              <div class="map-pill-row">
+                <span class="map-pill">10–20 yr cut</span>
+                <span class="map-pill">Aspen &amp; birch regen</span>
+                <span class="map-pill">Softwood edge</span>
+                <span class="map-pill">Drainage nearby</span>
+              </div>
+              <div class="stat-row">
+                <div class="stat">
+                  <div>Wind: <strong>Quartering</strong></div>
+                  <div>Time: <strong>9–11 am</strong></div>
+                </div>
+                <div class="stat">
+                  <div>Good dog: <strong>1–3 flushes/hr</strong></div>
+                  <div>No dog: <strong>0–1 flush/hr</strong></div>
+                </div>
+              </div>
+            </div>
+            <div class="map-box">
+              <div class="map-label">Quick mental checklist</div>
+              <ul class="clean">
+                <li>Food: buds, clover, berries?</li>
+                <li>Cover: overhead &amp; escape routes?</li>
+                <li>Edge: hard change in habitat?</li>
+                <li>Sign: tracks, dust bowls, droppings?</li>
+              </ul>
+            </div>
+          </div>
+          <p class="hero-footnote">
+            Numbers are rough; they’re here to set expectations, not guarantee birds. The simulator below lets you play with the variables.
+          </p>
+        </aside>
+      </section>
+
+      <!-- Habitat -->
+      <section id="habitat">
+        <h2>Habitat Types</h2>
+        <p class="lead">
+          Grouse live where they can eat, hide, and escape in one or two wingbeats. These are some of the highest-percentage covers in much of Maine.
+        </p>
+        <div class="grid">
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Young Aspen / Mixed Hardwood Regrowth</h3>
+              <span class="chip">High odds</span>
+            </div>
+            <img src="https://images.pexels.com/photos/167684/pexels-photo-167684.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Young aspen and mixed hardwood regeneration" />
+            <div class="card-body">
+              <strong>Look for:</strong> pole-size aspen, birch, and maple 10–20 years after a cut. Stems should be tight enough to brush your shoulders.
+              <div class="tag-row">
+                <span class="tag">Fall buds &amp; catkins</span>
+                <span class="tag">Thick escape cover</span>
+                <span class="tag">Edges of older timber</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Softwood Edges</h3>
+              <span class="chip">Weather cover</span>
+            </div>
+            <img src="https://images.pexels.com/photos/773594/pexels-photo-773594.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Softwood edge habitat" />
+            <div class="card-body">
+              <strong>Look for:</strong> spruce/fir bands bordering hardwood regen or old roads. Birds loaf here in wind, rain, and snow.
+              <div class="tag-row">
+                <span class="tag">Loafing cover</span>
+                <span class="tag">Thermal protection</span>
+                <span class="tag">Tracks in snow</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Old Skid Roads &amp; Two-Tracks</h3>
+              <span class="chip">Travel lines</span>
+            </div>
+            <img src="https://images.pexels.com/photos/753626/pexels-photo-753626.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Old logging road in the woods" />
+            <div class="card-body">
+              <strong>Look for:</strong> narrow grown-in roads with clover, grass, and berry vines, especially where they cross drainages.
+              <div class="tag-row">
+                <span class="tag">Feeding lanes</span>
+                <span class="tag">Dust bowls</span>
+                <span class="tag">Good for kids &amp; new hunters</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">South-Facing Slopes</h3>
+              <span class="chip">Cold days</span>
+            </div>
+            <img src="https://images.pexels.com/photos/4388166/pexels-photo-4388166.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Sunlit south-facing forested slope" />
+            <div class="card-body">
+              <strong>Look for:</strong> sunny banks with mixed cover, especially after frosty nights. Birds soak up warmth and feed here.
+              <div class="tag-row">
+                <span class="tag">Early / late season</span>
+                <span class="tag">Sun-exposed</span>
+                <span class="tag">Often near cuts</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Creek Bottoms &amp; Alder Swales</h3>
+              <span class="chip">Quiet feet</span>
+            </div>
+            <img src="https://images.pexels.com/photos/167684-2/pexels-photo-167684.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Alder-choked creek bottom" />
+            <div class="card-body">
+              <strong>Look for:</strong> damp ground, alder tangles, and soft edges into higher, drier cover. Birds use these to move and feed.
+              <div class="tag-row">
+                <span class="tag">Good tracking snow</span>
+                <span class="tag">High density pockets</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Mature Mixed Woods with Understory</h3>
+              <span class="chip">Lower odds</span>
+            </div>
+            <img src="https://images.pexels.com/photos/675267/pexels-photo-675267.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Mature mixed forest" />
+            <div class="card-body">
+              <strong>Look for:</strong> islands of regen, blowdowns, and small openings. Birds are usually on the edges, not in the cathedral timber.
+              <div class="tag-row">
+                <span class="tag">Transition zones</span>
+                <span class="tag">Midday loafing</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Strategy -->
+      <section id="strategy">
+        <h2>Strategy &amp; Movement</h2>
+        <p class="lead">
+          You can’t control how many birds are in the woods, but you can control how much good cover you actually hunt and how efficiently you walk it.
+        </p>
+        <div class="split">
+          <div>
+            <ul class="clean">
+              <li><strong>Hunt edges on purpose.</strong> Spend most of your time where two or more habitat types collide, not in the middle of anything.</li>
+              <li><strong>Use the wind for the dog.</strong> Quarter across the wind so scent blows into the dog’s nose instead of away from it.</li>
+              <li><strong>Walk the “ugly” stuff.</strong> The spots you’d rather avoid &mdash; slash, tangles, blowdowns &mdash; often hide the best birds.</li>
+              <li><strong>Work a loop, not an out-and-back.</strong> Plan a rough circle that keeps you moving through new cover while returning to the truck.</li>
+              <li><strong>Slow down when it feels “birdy.”</strong> Fresh sign, good edge, and comfortable cover are all reasons to cut your pace in half.</li>
+            </ul>
+          </div>
+          <div>
+            <ul class="clean">
+              <li><strong>Expect the first step flush.</strong> Many birds blow up at your feet the moment you pause or step over an obstacle.</li>
+              <li><strong>Stay gun-aware in tight cover.</strong> Before you move, know where your muzzle is and where your partners are.</li>
+              <li><strong>Don’t chase every last bird.</strong> If a grouse rockets downhill into a wall of spruce, mark it mentally and move on.</li>
+              <li><strong>Stack odds per hour.</strong> Your “success rate” is mostly about hours spent in high-odds cover, not secret spots.</li>
+            </ul>
+            <p class="note">
+              Many good days in real Maine cover are 2–6 flushes. Some honest days are zero. That’s normal &mdash; the goal is to hunt well and safely.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dogs -->
+      <section id="dogs">
+        <h2>Dog Work</h2>
+        <p class="lead">
+          Dogs change how you hunt. They’ll find birds you’d never see, but they can also push birds out of gun range if you don’t read them well.
+        </p>
+        <div class="split">
+          <div>
+            <h3 style="font-size:0.95rem;margin-bottom:4px;">Pointing Dogs (Setters, Pointers, etc.)</h3>
+            <ul class="clean">
+              <li>Best when you want to <strong>cover ground and locate pockets</strong> of birds spread through a cut or hillside.</li>
+              <li>Watch the dog’s body language: tail speed, head carriage, and how “sticky” they become before locking up.</li>
+              <li>When the dog slams on point, <strong>don’t rush straight in</strong>. Circle a bit to give yourself angles and avoid shooting over them.</li>
+            </ul>
+            <h3 style="font-size:0.95rem;margin:10px 0 4px;">Flushing Dogs (Spaniels, Retrievers, etc.)</h3>
+            <ul class="clean">
+              <li>Shine in <strong>tight, nasty cover</strong> where birds hold and you’d rather send a dog than your face.</li>
+              <li>Keep them inside shotgun range. If you’re constantly yelling, they’re probably too far out.</li>
+              <li>Be ready the moment the dog dives into something good: alders, blowdowns, or edges of regen.</li>
+            </ul>
+          </div>
+          <div>
+            <h3 style="font-size:0.95rem;margin-bottom:4px;">Hunting Without a Dog</h3>
+            <ul class="clean">
+              <li>Focus on <strong>obvious structure</strong>: edges, drainages, and food sources. Let the woods “tell” you where birds would be.</li>
+              <li>Hunt a bit slower and quieter, pausing often so birds get nervous and flush instead of letting you walk by.</li>
+              <li>Think in terms of <strong>small blocks of cover</strong>. Give each block a fair chance, then move to the next.</li>
+            </ul>
+            <p class="note">
+              The flush simulator below has a slider for dog quality. Slide it to zero and see how things change for no-dog hunts.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Safety -->
+      <section id="safety">
+        <h2>Safety &amp; Ethics</h2>
+        <p class="lead">
+          Maine grouse cover is thick. Good communication and boring gun handling matter more here than almost anywhere else.
+        </p>
+        <div class="split">
+          <div>
+            <ul class="clean">
+              <li><strong>See sky, not brown.</strong> Only shoot when the bird is clear of brush and there is blue/sky or safe backdrop behind it.</li>
+              <li><strong>Call out your position.</strong> In thick fir, simple “I’m right here” check-ins keep everyone oriented.</li>
+              <li><strong>Know the dog’s location.</strong> Bells, beepers, or GPS are helpful, but so is just watching and listening.</li>
+            </ul>
+          </div>
+          <div>
+            <ul class="clean">
+              <li><strong>Respect landowners and roads.</strong> Close gates, stay off posted land, and don’t shoot across roads or trails.</li>
+              <li><strong>Take what you can use.</strong> A couple of birds cleanly killed and eaten beats a limit you can’t appreciate.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Simulator -->
+      <section id="simulator">
+        <h2>Simple Flush Simulator</h2>
+        <p class="lead">
+          This isn’t meant to “predict” your day. It’s a toy model to show how habitat, time of day, and dog work all nudge your odds up or down.
+        </p>
+        <div class="sim-layout">
+          <div class="sim-panel">
+            <h3 style="font-size:0.95rem;margin-bottom:4px;">Inputs</h3>
+            <div class="sim-grid">
+              <div class="field">
+                <label for="habitat">Habitat quality</label>
+                <select id="habitat">
+                  <option value="1.2">High (prime regen, perfect edge)</option>
+                  <option value="1.0" selected>Medium (decent mix, some edge)</option>
+                  <option value="0.7">Low (pretty woods, little structure)</option>
+                </select>
+                <small>Think about cover, food, and edges all together.</small>
+              </div>
+              <div class="field">
+                <label for="timeOfDay">Time of day</label>
+                <select id="timeOfDay">
+                  <option value="1.1">Morning (8–11)</option>
+                  <option value="1.0" selected>Midday (11–3)</option>
+                  <option value="1.05">Evening (3–5)</option>
+                </select>
+                <small>Feeding peaks are usually early and late.</small>
+              </div>
+              <div class="field">
+                <label for="pressure">Hunting pressure</label>
+                <select id="pressure">
+                  <option value="1.0" selected>Low (weekday, back roads)</option>
+                  <option value="0.85">Moderate</option>
+                  <option value="0.7">High (opening, popular area)</option>
+                </select>
+                <small>Heavily hunted spots feel more “empty.”</small>
+              </div>
+              <div class="field">
+                <label for="hours">Hours in decent cover</label>
+                <input id="hours" type="number" min="0.5" max="10" step="0.5" value="3" />
+                <small>Actual hours walking good cover, not driving.</small>
+              </div>
+            </div>
+
+            <div class="field" style="margin-top:8px;">
+              <label for="dogQuality">Dog quality / coverage</label>
+              <div class="range-row">
+                <input id="dogQuality" type="range" min="0" max="100" value="70" />
+                <span id="dogLabel" style="font-size:0.78rem;color:var(--muted);min-width:110px;">Solid bird dog</span>
+              </div>
+              <small>0 = no dog, 100 = very experienced dog handling birds well.</small>
+            </div>
+
+            <button class="sim-btn" id="runSim">Simulate 10 hunts</button>
+            <p class="note">
+              The app runs a small random simulation of 10 “days” with these settings and averages the flushes. Don’t overthink the math; use it to sanity-check expectations.
+            </p>
+          </div>
+
+          <div class="sim-panel">
+            <h3 style="font-size:0.95rem;margin-bottom:4px;">Results (Average Day)</h3>
+            <div class="sim-output" id="simOutput">
+              Pick some inputs and hit <strong>Simulate</strong> to see an estimated flush range.
+            </div>
+            <div class="flush-bar">
+              <div class="flush-fill" id="flushFill"></div>
+            </div>
+            <p class="note" style="margin-top:8px;">
+              Bar is scaled roughly from 0 to 8+ flushes. In the real world, a completely honest zero-flush day still happens in good cover &mdash; especially with wind, heat, or pressure.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <span>Built as a simple field-thinking tool for Maine grouse hunters.</span>
+        <span>Adjust for your own cover, birds, and judgment.</span>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    const dogSlider = document.getElementById('dogQuality');
+    const dogLabel = document.getElementById('dogLabel');
+    const runSimBtn = document.getElementById('runSim');
+    const outputEl = document.getElementById('simOutput');
+    const flushFill = document.getElementById('flushFill');
+
+    function updateDogLabel() {
+      const v = Number(dogSlider.value);
+      let label = 'No dog';
+      if (v > 5 && v <= 35) label = 'New / learning dog';
+      else if (v > 35 && v <= 70) label = 'Solid bird dog';
+      else if (v > 70) label = 'Strong, experienced dog';
+      dogLabel.textContent = label;
+    }
+
+    function simulateFlushes() {
+      const habitat = Number(document.getElementById('habitat').value);
+      const timeOfDay = Number(document.getElementById('timeOfDay').value);
+      const pressure = Number(document.getElementById('pressure').value);
+      const hours = Math.max(0.5, Number(document.getElementById('hours').value) || 0);
+
+      const dogRaw = Number(dogSlider.value);
+      // Convert 0–100 into a factor ~0.4–1.3
+      const dogFactor = 0.4 + (dogRaw / 100) * 0.9;
+
+      const baseFlushRate = 0.7; // baseline flushes per hour in okay cover with okay dog
+
+      const expectedPerHour = baseFlushRate * habitat * timeOfDay * pressure * dogFactor;
+
+      let totalFlushes = 0;
+      const runs = 10;
+      for (let i = 0; i < runs; i++) {
+        const meanFlushes = expectedPerHour * hours;
+        const variance = Math.max(0.4, meanFlushes * 0.6);
+        const stdDev = Math.sqrt(variance);
+
+        const u1 = Math.random() || 1e-6;
+        const u2 = Math.random() || 1e-6;
+        const z = Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
+
+        let flushes = Math.round(meanFlushes + z * stdDev);
+        if (flushes < 0) flushes = 0;
+        totalFlushes += flushes;
+      }
+
+      const avgFlushes = totalFlushes / runs;
+      const low = Math.max(0, Math.round(avgFlushes - 1));
+      const high = Math.round(avgFlushes + 1);
+
+      outputEl.innerHTML = `
+        <div>With these settings, an average day might be around <strong>${avgFlushes.toFixed(1)} flushes</strong>
+        in ${hours.toFixed(1)} hours of decent cover.</div>
+        <div>Realistically, expect anything from about <strong>${low}</strong> to <strong>${high}</strong> flushes.</div>
+      `;
+
+      const maxScale = 8; // flushes
+      const percent = Math.max(0, Math.min(100, (avgFlushes / maxScale) * 100));
+      flushFill.style.width = percent + '%';
+    }
+
+    dogSlider.addEventListener('input', updateDogLabel);
+    runSimBtn.addEventListener('click', simulateFlushes);
+    updateDogLabel();
+  </script>
+</body>
+</html>
